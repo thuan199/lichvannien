@@ -37,9 +37,9 @@
                 </div><button id="addNote" class="add-btn">+ Ghi chú</button>
             </div>
             <div id="holidayList" class="holiday-list"></div>
-            <div id="noteList" class="note-list"></div>
+            <div id="noteList" class="note-list"></div><div class="detail-tools"><button type="button" id="shareDay" class="secondary">↗ Chia sẻ ngày này</button></div>
         </section>
-        <section class="upcoming" id="upcomingSection"><div class="upcoming-head"><h2>✦ Sự kiện sắp tới</h2><span>30 ngày tới</span></div><div id="upcomingList"></div></section>
+        <section class="upcoming" id="upcomingSection"><div class="search-wrap"><label for="searchNotes">Tìm ghi chú</label><input id="searchNotes" type="search" placeholder="Tìm theo tên hoặc nội dung ghi chú…" autocomplete="off"><div id="searchResults" class="search-results" aria-live="polite"></div></div><div class="upcoming-head"><h2>✦ Sự kiện sắp tới</h2><span>30 ngày tới</span></div><div id="upcomingList"></div></section>
         <nav class="bottom-nav" aria-label="Điều hướng"><button data-tab="calendarSection" class="active">▦<small>Lịch</small></button><button data-tab="upcomingSection">♡<small>Sự kiện</small></button><button id="quickAdd" class="quick-add" aria-label="Thêm ghi chú">＋</button><button data-tab="detailsSection">▤<small>Chi tiết</small></button><button id="navSettings">⚙<small>Cài đặt</small></button></nav>
         <footer>Ghi chú của bạn được lưu trên thiết bị này. Hãy xuất ghi chú để giữ lại khi đổi điện thoại.</footer>
     </main>
@@ -56,7 +56,7 @@
                     <option value="solar">Theo ngày dương</option>
                     <option value="lunar">Theo ngày âm</option>
                 </select></label>
-            <p class="hint">Sự kiện âm lịch tháng nhuận chỉ lặp vào đúng tháng nhuận.</p>
+            <label>Nhắc trước sự kiện<select id="reminderDays"><option value="0">Đúng ngày</option><option value="1">Trước 1 ngày</option><option value="3">Trước 3 ngày</option><option value="7">Trước 7 ngày</option></select></label><p class="hint">Sự kiện âm lịch tháng nhuận chỉ lặp vào đúng tháng nhuận. Nhắc nhở được hiển thị trong lịch khi bạn mở ứng dụng, không phải thông báo điện thoại.</p>
             <div class="actions"><button type="button" class="secondary" data-close="noteDialog">Hủy</button><button
                     type="submit" class="primary">Lưu ghi chú</button></div>
         </form>
@@ -68,13 +68,14 @@
         <div class="setting-group"><h4>Chế độ hiển thị</h4><div class="theme-options"><button type="button" data-theme="light">☀ Sáng</button><button type="button" data-theme="dark">☾ Tối</button><button type="button" data-theme="auto">▣ Tự động</button></div></div>
         <div class="setting-group"><h4>Màu chủ đạo <span id="colorName"></span></h4><div id="colorPalette" class="color-palette"></div></div>
         <div class="setting-group"><h4>Hình nền</h4><p class="setting-description">Chọn phong cảnh yêu thích hoặc dùng ảnh của bạn.</p><div id="wallpaperGallery" class="wallpaper-gallery" aria-label="Chọn hình nền phong cảnh"></div><div class="background-options"><button type="button" data-bg="scenery">Hình mặc định</button><button type="button" data-bg="plain">Màu trơn</button><label class="bg-upload">↑ Chọn ảnh<input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></label></div><label class="opacity-label">Độ rõ hình nền <output id="bgOpacityValue">65%</output><input id="bgOpacity" type="range" min="0" max="100" value="65"></label><button type="button" id="clearBackground" class="text-button">Xóa ảnh nền đã chọn</button></div>
-        <div class="setting-group"><h4>Ghi chú của tôi</h4>
+        <div class="setting-group"><h4>Đưa lịch ra màn hình chính</h4><p class="setting-description">Mở Lịch Vạn Niên nhanh như một ứng dụng.</p><button id="installApp" type="button" class="primary wide">＋ Cài lịch lên điện thoại</button><p id="installStatus" class="hint" aria-live="polite"></p></div><div class="setting-group"><h4>Ghi chú của tôi</h4>
         <p>Ghi chú được lưu trên thiết bị bạn đang sử dụng. Hãy sao lưu để giữ lại khi đổi điện thoại hoặc máy tính.</p>
         <div class="settings-actions"><button id="exportBtn" class="primary">↓ Xuất ghi chú</button><label
                 class="import-label">↑ Nhập ghi chú<input id="importFile" type="file"
                     accept=".json,application/json" hidden></label></div>
-        <p class="hint">Khi nhập, ghi chú đã có sẽ được cập nhật và các ghi chú khác vẫn được giữ lại. Hình nền và màu sắc không nằm trong bản sao lưu.</p></div>
+        <p id="lastBackup" class="hint">Chưa có bản sao lưu nào trên thiết bị này.</p><p class="hint">Khi nhập, ghi chú đã có sẽ được cập nhật và các ghi chú khác vẫn được giữ lại. Hình nền và màu sắc không nằm trong bản sao lưu.</p></div>
     </dialog>
+    <dialog id="installDialog"><div class="modal-title"><h3>Đưa lịch ra màn hình chính</h3><button type="button" class="close" data-close="installDialog">×</button></div><div id="installHelp" class="install-help"></div><div class="actions"><button type="button" class="primary" data-close="installDialog">Đã hiểu</button></div></dialog>
     <dialog id="monthDialog">
         <div class="modal-title">
             <h3>Chọn tháng và năm</h3><button class="close" data-close="monthDialog">×</button>

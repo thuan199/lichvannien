@@ -1,4 +1,4 @@
-const CACHE='lichvannien-v1.2.0';
+const CACHE='lichvannien-v1.3.0';
 const ASSETS=['./','./index.html','./style.css','./script.js','./lunar.js','./holidays.js','./favicon.png','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./manifest.webmanifest','./wallpapers/binh-minh.webp','./wallpapers/dem-trang.webp','./wallpapers/hoa-anh-dao.webp','./wallpapers/thac-nuoc.webp','./wallpapers/bien-xanh.webp','./wallpapers/hoang-hon.webp','./wallpapers/bau-troi-sao.webp','./wallpapers/dong-co.webp','./wallpapers/mua-thu.webp','./wallpapers/mua-dong.webp','./wallpapers/hoa-oai-huong.webp','./wallpapers/ho-sen.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
