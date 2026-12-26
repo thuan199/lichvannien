@@ -48,3 +48,30 @@ dialog{background:var(--surface);color:var(--ink);max-height:85dvh;overflow:auto
 .convert-inputs input{min-width:0;padding:9px!important}.convert-leap{display:flex!important;align-items:center;gap:8px}
 .convert-result{margin-top:12px;font-size:14px;font-weight:650;line-height:1.6;overflow-wrap:anywhere}
 :root[data-background^="wallpaper:"] .scenery{background-position:center 44%}
+
+/* v1.5.1: sharper scenery and stable iOS note editor */
+:root[data-background^="wallpaper:"] .scenery,
+:root[data-background="custom"] .scenery {height:220px; background-repeat:no-repeat; background-size:cover; background-position:center center; filter:none!important; backdrop-filter:none!important; image-rendering:auto;}
+:root[data-background^="wallpaper:"] .scenery {background-image:linear-gradient(0deg,rgba(255,255,255,calc((1 - var(--bg-opacity)) * .45)),rgba(255,255,255,calc((1 - var(--bg-opacity)) * .45))),var(--wallpaper-background)}
+:root[data-theme="dark"][data-background^="wallpaper:"] .scenery {background-image:linear-gradient(0deg,rgba(15,17,31,calc((1 - var(--bg-opacity)) * .45)),rgba(15,17,31,calc((1 - var(--bg-opacity)) * .45))),var(--wallpaper-background)}
+#noteDialog{position:fixed;inset:0;margin:auto;width:calc(100vw - 28px);max-width:440px;min-width:0;max-height:min(86dvh,700px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;}
+#noteDialog form,#noteDialog label,#noteDialog .modal-title{min-width:0;max-width:100%;}
+#noteDialog input,#noteDialog textarea,#noteDialog select{min-width:0;max-width:100%;box-sizing:border-box;font-size:16px;}
+#noteDialog textarea{resize:vertical;overflow-wrap:anywhere;}
+#noteDialog .actions{flex-wrap:wrap;}
+@media(max-width:420px){:root[data-background^="wallpaper:"] .scenery,:root[data-background="custom"] .scenery{height:195px;}}
+
+/* v1.5.2: calendar converter accessible from the main calendar */
+.calendar-tools{display:flex;justify-content:flex-end;margin:4px 0 12px}
+.converter-trigger{display:inline-flex;align-items:center;gap:9px;padding:9px 12px;min-height:42px;border:1px solid rgba(var(--accent-rgb),.22);border-radius:999px;background:rgba(var(--accent-rgb),.09);color:var(--accent);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.converter-trigger .converter-symbol{font-size:19px;line-height:1}
+.converter-trigger span:last-child{font-size:19px;margin-left:4px}
+.converter-trigger:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#converterDialog{width:calc(100vw - 28px);max-width:420px;max-height:min(85dvh,660px);box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+#converterDialog .modal-title{position:sticky;top:0;z-index:2;background:var(--surface);padding-bottom:12px;border-bottom:1px solid var(--stroke)}
+#converterDialog .converter-body{padding-top:16px;display:grid;gap:12px}
+#converterDialog .convert-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#converterDialog .convert-type label{padding:10px 8px;border:1px solid var(--stroke);border-radius:12px;font-size:12px;min-width:0}
+#converterDialog .convert-inputs input{width:100%;box-sizing:border-box;font-size:16px}
+#converterDialog .convert-result:not(:empty){padding:12px;border-radius:12px;background:rgba(var(--accent-rgb),.09)}
+@media(max-width:380px){.converter-trigger{font-size:11px;padding:8px 10px}}

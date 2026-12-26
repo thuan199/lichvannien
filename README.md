@@ -13,3 +13,17 @@
 - 12 anh nen WebP kich thuoc 1024x1536 (5 anh goc do phan giai cao, 7 anh nang kich thuoc tu collage va tang do net).
 - Cap nhat service worker cache v1.5 de iPhone lay anh moi.
 - Luu y: nang kich thuoc anh khong tao them chi tiet goc; 7 anh nang cap van co gioi han chi tiet so voi anh duoc tao rieng.
+
+
+## v1.5.1
+- Fix iOS note modal overflow and horizontal stretch.
+- Reduce wallpaper overlay, enlarge scenery preview.
+- JSON backup includes theme, accent, built-in wallpaper and opacity. Old backups still import.
+- Safari and installed iOS PWA may have separate storage: export in Safari, import in PWA.
+- User uploaded wallpaper images are not included in backup.
+
+
+## v1.5.2
+- Chuyển công cụ đổi ngày âm/dương khỏi Cài đặt, đưa thành nút ngay trên lịch tháng.
+- Công cụ mở trong hộp thoại riêng; chọn Xem ngày này trên lịch sẽ đóng hộp thoại và chuyển đến ngày kết quả.
+- Giữ nguyên các khóa lưu ghi chú và thiết lập của bản trước.
