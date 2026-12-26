@@ -7,17 +7,17 @@
     <meta name="theme-color" content="#f8fbff">
     <meta name="description" content="Lịch vạn niên Việt Nam, ngày lễ và ghi chú cá nhân">
     <title>Lịch Vạn Niên</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main class="app">
         <header class="top">
-            <div class="brand"><span class="brand-icon">☯</span>
+            <div class="brand"><span class="brand-icon"><img src="favicon.png" alt="" /></span>
                 <div><strong>Lịch Vạn Niên</strong><small>Lịch Việt Nam • Cá nhân</small></div>
-            </div><button id="settingsBtn" class="icon-btn" aria-label="Mở sao lưu">☰</button>
+            </div><button id="settingsBtn" class="icon-btn" aria-label="Mở cài đặt">☰</button>
         </header>
-        <section class="calendar">
+        <div class="scenery" aria-hidden="true"><div class="sun-disc"></div><div class="mountain far"></div><div class="mountain near"></div></div><section class="calendar" id="calendarSection">
             <div class="monthbar"><button id="prev" class="nav" aria-label="Tháng trước">‹</button><button
                     id="monthLabel" class="month-title" aria-label="Chọn tháng năm"></button><button id="next"
                     class="nav" aria-label="Tháng sau">›</button></div>
@@ -29,7 +29,7 @@
             <div class="calendar-foot"><span><i class="dot holiday-dot"></i> Ngày lễ</span><span><i
                         class="dot note-dot"></i> Ghi chú</span><button id="todayBtn">Hôm nay</button></div>
         </section>
-        <section class="details">
+        <section class="details" id="detailsSection">
             <div class="detail-heading">
                 <div><small>CHI TIẾT NGÀY</small>
                     <h2 id="detailTitle"></h2>
@@ -39,7 +39,9 @@
             <div id="holidayList" class="holiday-list"></div>
             <div id="noteList" class="note-list"></div>
         </section>
-        <footer>Dữ liệu ghi chú chỉ được lưu trên trình duyệt của thiết bị này. Hãy sao lưu JSON định kỳ.</footer>
+        <section class="upcoming" id="upcomingSection"><div class="upcoming-head"><h2>✦ Sự kiện sắp tới</h2><span>30 ngày tới</span></div><div id="upcomingList"></div></section>
+        <nav class="bottom-nav" aria-label="Điều hướng"><button data-tab="calendarSection" class="active">▦<small>Lịch</small></button><button data-tab="upcomingSection">♡<small>Sự kiện</small></button><button id="quickAdd" class="quick-add" aria-label="Thêm ghi chú">＋</button><button data-tab="detailsSection">▤<small>Chi tiết</small></button><button id="navSettings">⚙<small>Cài đặt</small></button></nav>
+        <footer>Ghi chú của bạn được lưu trên thiết bị này. Hãy xuất ghi chú để giữ lại khi đổi điện thoại.</footer>
     </main>
     <dialog id="noteDialog">
         <form id="noteForm">
@@ -61,13 +63,17 @@
     </dialog>
     <dialog id="settingsDialog">
         <div class="modal-title">
-            <h3>Dữ liệu và sao lưu</h3><button class="close" data-close="settingsDialog">×</button>
+            <h3>⚙ Cài đặt</h3><button class="close" data-close="settingsDialog">×</button>
         </div>
-        <p>Ghi chú được lưu cục bộ trên trình duyệt này. Xóa dữ liệu trình duyệt có thể làm mất ghi chú.</p>
-        <div class="settings-actions"><button id="exportBtn" class="primary">↓ Xuất ghi chú JSON</button><label
-                class="import-label">↑ Nhập ghi chú JSON<input id="importFile" type="file"
+        <div class="setting-group"><h4>Chế độ hiển thị</h4><div class="theme-options"><button type="button" data-theme="light">☀ Sáng</button><button type="button" data-theme="dark">☾ Tối</button><button type="button" data-theme="auto">▣ Tự động</button></div></div>
+        <div class="setting-group"><h4>Màu chủ đạo <span id="colorName"></span></h4><div id="colorPalette" class="color-palette"></div></div>
+        <div class="setting-group"><h4>Hình nền</h4><p class="setting-description">Chọn phong cảnh yêu thích hoặc dùng ảnh của bạn.</p><div id="wallpaperGallery" class="wallpaper-gallery" aria-label="Chọn hình nền phong cảnh"></div><div class="background-options"><button type="button" data-bg="scenery">Hình mặc định</button><button type="button" data-bg="plain">Màu trơn</button><label class="bg-upload">↑ Chọn ảnh<input id="backgroundFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></label></div><label class="opacity-label">Độ rõ hình nền <output id="bgOpacityValue">65%</output><input id="bgOpacity" type="range" min="0" max="100" value="65"></label><button type="button" id="clearBackground" class="text-button">Xóa ảnh nền đã chọn</button></div>
+        <div class="setting-group"><h4>Ghi chú của tôi</h4>
+        <p>Ghi chú được lưu trên thiết bị bạn đang sử dụng. Hãy sao lưu để giữ lại khi đổi điện thoại hoặc máy tính.</p>
+        <div class="settings-actions"><button id="exportBtn" class="primary">↓ Xuất ghi chú</button><label
+                class="import-label">↑ Nhập ghi chú<input id="importFile" type="file"
                     accept=".json,application/json" hidden></label></div>
-        <p class="hint">Khi nhập, dữ liệu trùng ID được cập nhật; các ghi chú khác được giữ nguyên.</p>
+        <p class="hint">Khi nhập, ghi chú đã có sẽ được cập nhật và các ghi chú khác vẫn được giữ lại. Hình nền và màu sắc không nằm trong bản sao lưu.</p></div>
     </dialog>
     <dialog id="monthDialog">
         <div class="modal-title">
