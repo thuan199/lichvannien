@@ -27,7 +27,7 @@ $('importFile').onchange=async e=>{let file=e.target.files?.[0];if(!file)return;
    const a=obj.appearance;
    if(['light','dark','auto'].includes(a.theme)){theme=a.theme;setStored(themeKey,theme);}
    if(colors.some(c=>c[0]===a.accent)){accent=a.accent;setStored(accentKey,accent);}
-   if(['scenery','plain',...wallpaperNames.map(x=>'wallpaper:'+x)].includes(a.bgMode)){bgMode=a.bgMode;setStored(bgKey,bgMode);}
+   if((a.bgMode==='scenery'||a.bgMode==='plain'||a.bgMode==='custom'||(typeof a.bgMode==='string'&&a.bgMode.startsWith('wallpaper:')))){bgMode=a.bgMode;setStored(bgKey,bgMode);}
    if(Number.isFinite(a.bgOpacity)){bgOpacity=Math.max(0,Math.min(100,a.bgOpacity));setStored(opacityKey,String(bgOpacity));}
    applyAppearance();
   }
@@ -39,21 +39,38 @@ render();
 const themeKey='lichvannien-theme-v1', accentKey='lichvannien-accent-v1', bgKey='lichvannien-background-v1', opacityKey='lichvannien-opacity-v1';
 const colors=[['#2677f5','Xanh biển'],['#168be2','Xanh trời'],['#00a8c7','Xanh cyan'],['#0eaa99','Xanh ngọc'],['#17a76a','Xanh lá'],['#74b83d','Xanh non'],['#b1b92f','Chanh'],['#d6a328','Vàng'],['#ed8c32','Cam'],['#e86a48','Cam san hô'],['#e34e62','Đỏ hồng'],['#dc6390','Hồng'],['#be4c8c','Hồng đậm'],['#a05ad4','Tím nhạt'],['#8253dc','Tím'],['#6a4db5','Tím than'],['#627eac','Xanh xám'],['#64748b','Xám'],['#9a7154','Nâu'],['#3c8a84','Xanh rêu']];
 
-const wallpaperOptions=[['binh-minh','Bình minh'],['dem-trang','Đêm trăng'],['hoa-anh-dao','Hoa anh đào'],['thac-nuoc','Thác nước'],['bien-xanh','Biển xanh'],['hoang-hon','Hoàng hôn'],['bau-troi-sao','Bầu trời sao'],['dong-co','Đồng cỏ'],['mua-thu','Mùa thu'],['mua-dong','Mùa đông'],['hoa-oai-huong','Hoa oải hương'],['ho-sen','Hồ sen']];
-const wallpaperNames=wallpaperOptions.map(item=>item[0]);
-for(const [name,label] of wallpaperOptions){
- const button=document.createElement('button');button.type='button';button.className='wallpaper-choice';button.dataset.wallpaper=name;button.setAttribute('aria-label','Chọn hình nền '+label);button.setAttribute('aria-pressed','false');
- const img=document.createElement('img');img.src='./wallpapers/'+name+'.webp';img.alt='';img.loading='lazy';
- const span=document.createElement('span');span.textContent=label;button.append(img,span);
- button.onclick=()=>{bgMode='wallpaper:'+name;setStored(bgKey,bgMode);applyAppearance();};
- $('wallpaperGallery').append(button);
+// Danh sach hinh nen duoc tao tu thu muc wallpapers khi deploy.
+let wallpaperFiles=[];
+const wallpaperNames=[];
+function wallpaperUrl(name){return './wallpapers/'+encodeURIComponent(name);}
+function drawWallpapers(){
+ const gallery=$('wallpaperGallery');gallery.replaceChildren();
+ if(!wallpaperFiles.length){const p=document.createElement('p');p.className='setting-description';p.textContent='Chưa có ảnh nền. Hãy thêm ảnh vào thư mục wallpapers.';gallery.append(p);}
+ wallpaperFiles.forEach(name=>{
+  const button=document.createElement('button');button.type='button';button.className='wallpaper-choice';button.dataset.wallpaper=name;
+  button.setAttribute('aria-label','Chọn hình nền '+name);button.setAttribute('aria-pressed','false');
+  const img=document.createElement('img');img.src=wallpaperUrl(name);img.alt='';img.loading='lazy';
+  const span=document.createElement('span');span.textContent='Ảnh '+name.replace(/\.(jpg|jpeg|png|webp)$/i,'');button.append(img,span);
+  button.onclick=()=>{bgMode='wallpaper:'+name;setStored(bgKey,bgMode);applyAppearance();};gallery.append(button);
+ });
+ applyAppearance();
 }
-
+async function loadWallpapers(){
+ try{
+  const response=await fetch('./wallpapers/manifest.json',{cache:'no-store'});
+  if(!response.ok)throw Error('manifest');
+  const list=await response.json();
+  if(!Array.isArray(list))throw Error('format');
+  wallpaperFiles=list.filter(x=>typeof x==='string'&&/^\d+\.(?:jpe?g|png|webp)$/i.test(x)).sort((a,b)=>Number(a.split('.')[0])-Number(b.split('.')[0]));
+  wallpaperNames.splice(0,wallpaperNames.length,...wallpaperFiles);
+ }catch(e){console.warn('Không tải được danh sách hình nền',e);}
+ drawWallpapers();
+}
 const safeGet=(key,def)=>{try{return localStorage.getItem(key)||def;}catch{return def;}};
 let theme=safeGet(themeKey,'auto'),accent=safeGet(accentKey,'#2677f5'),bgMode=safeGet(bgKey,'scenery'),bgOpacity=Number(safeGet(opacityKey,'90'));
 function setStored(k,v){try{localStorage.setItem(k,v);}catch{alert('Không thể lưu thiết lập trên thiết bị này.');}}
 const prefersDark=matchMedia('(prefers-color-scheme: dark)');
-function applyAppearance(){let dark=theme==='dark'||theme==='auto'&&prefersDark.matches;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.setProperty('--accent',accent);document.documentElement.style.setProperty('--accent-rgb',parseInt(accent.slice(1,3),16)+','+parseInt(accent.slice(3,5),16)+','+parseInt(accent.slice(5,7),16));document.documentElement.style.setProperty('--bg-opacity',bgOpacity/100);const wallpaperName=bgMode.startsWith('wallpaper:')?bgMode.slice(10):'';document.documentElement.style.setProperty('--wallpaper-background',wallpaperNames.includes(wallpaperName)?'url("./wallpapers/'+wallpaperName+'.webp")':'none');document.documentElement.dataset.background=bgMode;document.querySelectorAll('[data-wallpaper]').forEach(b=>{const active=bgMode==='wallpaper:'+b.dataset.wallpaper;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===theme));document.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('active',b.dataset.bg===bgMode));document.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('active',b.dataset.color===accent));$('colorName').textContent=colors.find(c=>c[0]===accent)?.[1]||'';$('bgOpacity').value=bgOpacity;$('bgOpacityValue').textContent=bgOpacity+'%';}
+function applyAppearance(){let dark=theme==='dark'||theme==='auto'&&prefersDark.matches;document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.setProperty('--accent',accent);document.documentElement.style.setProperty('--accent-rgb',parseInt(accent.slice(1,3),16)+','+parseInt(accent.slice(3,5),16)+','+parseInt(accent.slice(5,7),16));document.documentElement.style.setProperty('--bg-opacity',bgOpacity/100);const wallpaperName=bgMode.startsWith('wallpaper:')?bgMode.slice(10):'';document.documentElement.style.setProperty('--wallpaper-background',wallpaperNames.includes(wallpaperName)?'url("'+wallpaperUrl(wallpaperName)+'")':'none');document.documentElement.dataset.background=wallpaperName&&!wallpaperNames.includes(wallpaperName)?'scenery':bgMode;document.querySelectorAll('[data-wallpaper]').forEach(b=>{const active=bgMode==='wallpaper:'+b.dataset.wallpaper;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===theme));document.querySelectorAll('[data-bg]').forEach(b=>b.classList.toggle('active',b.dataset.bg===bgMode));document.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('active',b.dataset.color===accent));$('colorName').textContent=colors.find(c=>c[0]===accent)?.[1]||'';$('bgOpacity').value=bgOpacity;$('bgOpacityValue').textContent=bgOpacity+'%';}
 for(let [hex,name] of colors){let b=document.createElement('button');b.type='button';b.className='color-swatch';b.dataset.color=hex;b.style.backgroundColor=hex;b.title=name;b.setAttribute('aria-label','Chọn màu '+name);b.onclick=()=>{accent=hex;setStored(accentKey,hex);applyAppearance();};$('colorPalette').append(b);}
 document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{theme=b.dataset.theme;setStored(themeKey,theme);applyAppearance();});
 document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{bgMode=b.dataset.bg;setStored(bgKey,bgMode);applyAppearance();});
@@ -146,3 +163,5 @@ $('convertGo').onclick=()=>{if(!convertedDate)return;selected=new Date(converted
 const oldRender=render;render=function(){oldRender();renderUpcoming();};renderUpcoming();renderSearch();updateBackupLabel();updateInstallStatus();applyAppearance();refreshBackground();
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
+
+loadWallpapers();

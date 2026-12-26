@@ -75,3 +75,26 @@ dialog{background:var(--surface);color:var(--ink);max-height:85dvh;overflow:auto
 #converterDialog .convert-inputs input{width:100%;box-sizing:border-box;font-size:16px}
 #converterDialog .convert-result:not(:empty){padding:12px;border-radius:12px;background:rgba(var(--accent-rgb),.09)}
 @media(max-width:380px){.converter-trigger{font-size:11px;padding:8px 10px}}
+
+/* v1.5.3 - compact calendar, full month scrollable on iPhone */
+@media(max-width:600px){
+ .app{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ .top{margin-bottom:7px}
+ :root[data-background^="wallpaper:"] .scenery,:root[data-background="custom"] .scenery{height:clamp(85px,13vh,125px);margin-bottom:-16px}
+ .monthbar{padding:9px 10px 0}
+ .nav{width:36px;height:36px;font-size:26px}
+ .month-title{font-size:19px}
+ .selected-summary{font-size:12px;min-height:0;padding:0 6px 4px}
+ .calendar-tools{margin:0 8px 4px}
+ .converter-trigger{padding:6px 9px;font-size:11px}
+ .weekdays{padding:7px 5px 3px}
+ .days{padding:0 5px 4px}
+ .day{min-height:clamp(47px,7.3vh,60px);padding:3px 1px 4px;gap:1px}
+ .day .solar{font-size:clamp(18px,5vw,22px)}
+ .day .lunar{font-size:11px}
+ .markers{bottom:1px}
+ .calendar-foot{padding:7px 9px}
+ .bottom-nav{padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+ .bottom-nav button{font-size:20px}
+ .bottom-nav .quick-add{height:43px;width:43px;min-width:43px}
+}
