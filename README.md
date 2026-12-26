@@ -15,3 +15,7 @@ Ghi chu cu luu trong trinh duyet khong bi xoa khi cap nhat source. Tuy nhien Saf
 
 
 Patch v1.5.3.1: Fix loadWallpapers() scope and refresh service worker cache.
+
+
+## v1.5.3.2 - iPhone wallpaper performance
+GitHub Actions creates 320x220 WebP previews automatically in wallpapers/thumbs/ (typically 10-30 KB). Only the selected original wallpaper is displayed as the full image. No Python needed on your PC if deploying through GitHub Actions. If using branch deployment instead of GitHub Actions, generate previews locally with Pillow or the app falls back to original images. Preserve your existing wallpapers folder when copying this update.

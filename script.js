@@ -49,7 +49,7 @@ function drawWallpapers(){
  wallpaperFiles.forEach(name=>{
   const button=document.createElement('button');button.type='button';button.className='wallpaper-choice';button.dataset.wallpaper=name;
   button.setAttribute('aria-label','Chọn hình nền '+name);button.setAttribute('aria-pressed','false');
-  const img=document.createElement('img');img.src=wallpaperUrl(name);img.alt='';img.loading='lazy';
+  const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.width=160;img.height=110;img.src='./wallpapers/thumbs/'+encodeURIComponent(name.replace(/\.(?:jpe?g|png|webp)$/i,'.webp'));img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src=wallpaperUrl(name);}else{img.alt='Không tải được ảnh '+name;}};
   const span=document.createElement('span');span.textContent='Ảnh '+name.replace(/\.(jpg|jpeg|png|webp)$/i,'');button.append(img,span);
   button.onclick=()=>{bgMode='wallpaper:'+name;setStored(bgKey,bgMode);applyAppearance();};gallery.append(button);
  });
@@ -57,13 +57,13 @@ function drawWallpapers(){
 }
 async function loadWallpapers(){
  try{
-  const response=await fetch('./wallpapers/manifest.json',{cache:'no-store'});
+  const response=await fetch('./wallpapers/manifest.json?v=1532',{cache:'no-store'});
   if(!response.ok)throw Error('manifest');
   const list=await response.json();
   if(!Array.isArray(list))throw Error('format');
   wallpaperFiles=list.filter(x=>typeof x==='string'&&/^\d+\.(?:jpe?g|png|webp)$/i.test(x)).sort((a,b)=>Number(a.split('.')[0])-Number(b.split('.')[0]));
   wallpaperNames.splice(0,wallpaperNames.length,...wallpaperFiles);
- }catch(e){console.warn('Không tải được danh sách hình nền',e);}
+ }catch(e){console.warn('Không tải được danh sách hình nền',e);const gallery=$('wallpaperGallery');if(gallery){gallery.textContent='Không tải được danh sách hình nền. Hãy tải lại trang hoặc kiểm tra kết nối mạng.';}return;}
  drawWallpapers();
 }
 const safeGet=(key,def)=>{try{return localStorage.getItem(key)||def;}catch{return def;}};
@@ -162,5 +162,5 @@ $('convertGo').onclick=()=>{if(!convertedDate)return;selected=new Date(converted
 ['settingsDialog','converterDialog'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$('settingsDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}}));
 const oldRender=render;render=function(){oldRender();renderUpcoming();};renderUpcoming();renderSearch();updateBackupLabel();updateInstallStatus();applyAppearance();refreshBackground();
 loadWallpapers();
-if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js?v=1532').catch(()=>{});
 })();
