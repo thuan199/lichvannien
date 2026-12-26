@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f8fbff">
+    <meta name="description" content="Lịch vạn niên Việt Nam, ngày lễ và ghi chú cá nhân">
+    <title>Lịch Vạn Niên</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app">
+        <header class="top">
+            <div class="brand"><span class="brand-icon">☯</span>
+                <div><strong>Lịch Vạn Niên</strong><small>Lịch Việt Nam • Cá nhân</small></div>
+            </div><button id="settingsBtn" class="icon-btn" aria-label="Mở sao lưu">☰</button>
+        </header>
+        <section class="calendar">
+            <div class="monthbar"><button id="prev" class="nav" aria-label="Tháng trước">‹</button><button
+                    id="monthLabel" class="month-title" aria-label="Chọn tháng năm"></button><button id="next"
+                    class="nav" aria-label="Tháng sau">›</button></div>
+            <div class="selected-summary" id="selectedSummary"></div>
+            <div class="weekdays">
+                <span>HAI</span><span>BA</span><span>TƯ</span><span>NĂM</span><span>SÁU</span><span>BẢY</span><span>C.N</span>
+            </div>
+            <div id="days" class="days" role="grid" aria-label="Lịch tháng"></div>
+            <div class="calendar-foot"><span><i class="dot holiday-dot"></i> Ngày lễ</span><span><i
+                        class="dot note-dot"></i> Ghi chú</span><button id="todayBtn">Hôm nay</button></div>
+        </section>
+        <section class="details">
+            <div class="detail-heading">
+                <div><small>CHI TIẾT NGÀY</small>
+                    <h2 id="detailTitle"></h2>
+                    <p id="detailLunar"></p>
+                </div><button id="addNote" class="add-btn">+ Ghi chú</button>
+            </div>
+            <div id="holidayList" class="holiday-list"></div>
+            <div id="noteList" class="note-list"></div>
+        </section>
+        <footer>Dữ liệu ghi chú chỉ được lưu trên trình duyệt của thiết bị này. Hãy sao lưu JSON định kỳ.</footer>
+    </main>
+    <dialog id="noteDialog">
+        <form id="noteForm">
+            <div class="modal-title">
+                <h3 id="noteHeading">Thêm ghi chú</h3><button type="button" class="close"
+                    data-close="noteDialog">×</button>
+            </div><label>Tiêu đề<input id="noteTitle" maxlength="120" required
+                    placeholder="Ví dụ: Sinh nhật mẹ"></label><label>Nội dung<textarea id="noteContent" rows="3"
+                    maxlength="3000" placeholder="Ghi chú thêm (không bắt buộc)"></textarea></label><label
+                class="check"><input id="noteRepeat" type="checkbox"> Lặp lại hằng năm</label><label>Kiểu lặp<select
+                    id="repeatType">
+                    <option value="solar">Theo ngày dương</option>
+                    <option value="lunar">Theo ngày âm</option>
+                </select></label>
+            <p class="hint">Sự kiện âm lịch tháng nhuận chỉ lặp vào đúng tháng nhuận.</p>
+            <div class="actions"><button type="button" class="secondary" data-close="noteDialog">Hủy</button><button
+                    type="submit" class="primary">Lưu ghi chú</button></div>
+        </form>
+    </dialog>
+    <dialog id="settingsDialog">
+        <div class="modal-title">
+            <h3>Dữ liệu và sao lưu</h3><button class="close" data-close="settingsDialog">×</button>
+        </div>
+        <p>Ghi chú được lưu cục bộ trên trình duyệt này. Xóa dữ liệu trình duyệt có thể làm mất ghi chú.</p>
+        <div class="settings-actions"><button id="exportBtn" class="primary">↓ Xuất ghi chú JSON</button><label
+                class="import-label">↑ Nhập ghi chú JSON<input id="importFile" type="file"
+                    accept=".json,application/json" hidden></label></div>
+        <p class="hint">Khi nhập, dữ liệu trùng ID được cập nhật; các ghi chú khác được giữ nguyên.</p>
+    </dialog>
+    <dialog id="monthDialog">
+        <div class="modal-title">
+            <h3>Chọn tháng và năm</h3><button class="close" data-close="monthDialog">×</button>
+        </div>
+        <div class="pickers"><label>Tháng<select id="monthPick"></select></label><label>Năm<input id="yearPick"
+                    type="number" min="1900" max="2100"></label></div><button id="applyMonth" class="primary wide">Xem
+            lịch</button>
+    </dialog>
+    <script src="lunar.js"></script>
+    <script src="holidays.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

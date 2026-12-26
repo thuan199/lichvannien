@@ -1,0 +1,13 @@
+// Vietnamese lunar calendar astronomical algorithm (UTC+7), based on the public-domain calculations popularized by Ho Ngoc Duc.
+const Lunar = (() => {
+const PI=Math.PI, tz=7;
+function jd(d,m,y){let a=Math.floor((14-m)/12), yy=y+4800-a,mm=m+12*a-3;let j=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;if(j<2299161)j=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-32083;return j;}
+function newMoon(k){let T=k/1236.85,T2=T*T,T3=T2*T,dr=PI/180;let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);let M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;let Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;let F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;let C1=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M)-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(2*dr*Mp)-0.0004*Math.sin(3*dr*Mp)+0.0104*Math.sin(2*dr*F)-0.0051*Math.sin((M+Mp)*dr)-0.0074*Math.sin((M-Mp)*dr)+0.0004*Math.sin((2*F+M)*dr)-0.0004*Math.sin((2*F-M)*dr)-0.0006*Math.sin((2*F+Mp)*dr)+0.0010*Math.sin((2*F-Mp)*dr)+0.0005*Math.sin((2*Mp+M)*dr);let dt;if(T< -11)dt=0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3;else dt=-0.000278+0.000265*T+0.000262*T2;return J+C1-dt;}
+function sunLongitude(j){let T=(j-2451545.0)/36525,T2=T*T,dr=PI/180;let M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;let L0=280.46645+36000.76983*T+0.0003032*T2;let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M)+(0.019993-0.000101*T)*Math.sin(2*dr*M)+0.000290*Math.sin(3*dr*M);let L=(L0+DL)*dr;L-=PI*2*Math.floor(L/(PI*2));return L;}
+function nmDay(k){return Math.floor(newMoon(k)+0.5+tz/24)}
+function sunSector(day){return Math.floor(sunLongitude(day-0.5-tz/24)/PI*6)}
+function month11(y){let off=jd(31,12,y)-2415021,k=Math.floor(off/29.530588853),nm=nmDay(k);if(sunSector(nm)>=9)nm=nmDay(k-1);return nm;}
+function leapOffset(a11){let k=Math.floor((a11-2415021.076998695)/29.530588853+0.5),last=0,i=1,arc=sunSector(nmDay(k+i));do{last=arc;i++;arc=sunSector(nmDay(k+i));}while(arc!==last&&i<14);return i-1;}
+function convert(d,m,y){let day=jd(d,m,y),k=Math.floor((day-2415021.076998695)/29.530588853),start=nmDay(k+1);if(start>day)start=nmDay(k);let a11=month11(y),b11=a11,ly;if(a11>=start){ly=y;a11=month11(y-1)}else{ly=y+1;b11=month11(y+1)}let ld=day-start+1,diff=Math.floor((start-a11)/29),lm=diff+11,leap=false;if(b11-a11>365){let leapDiff=leapOffset(a11);if(diff>=leapDiff){lm=diff+10;if(diff===leapDiff)leap=true;}}if(lm>12)lm-=12;if(lm>=11&&diff<4)ly--;return {day:ld,month:lm,year:ly,leap};}
+return {convert};
+})();
