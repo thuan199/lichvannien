@@ -34,3 +34,17 @@ dialog{background:var(--surface);color:var(--ink);max-height:85dvh;overflow:auto
 .search-wrap{margin:12px 0 18px;padding:14px;border-radius:16px;background:var(--card,rgba(255,255,255,.86));border:1px solid rgba(120,130,150,.14)}
 .search-wrap label{display:block;font-weight:700;margin-bottom:8px}.search-wrap input{width:100%;box-sizing:border-box;border:1px solid rgba(120,130,150,.35);border-radius:12px;padding:12px;font:inherit;background:var(--surface,#fff);color:inherit}
 .search-results{display:grid;gap:6px;margin-top:8px}.search-hit{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:1px solid rgba(120,130,150,.16);border-radius:10px;padding:10px;background:transparent;color:inherit;cursor:pointer}.search-hit small{opacity:.75;white-space:nowrap}.detail-tools{margin-top:12px;display:flex;justify-content:flex-end}.detail-tools button{border-radius:12px;padding:10px 14px;cursor:pointer}.install-help{line-height:1.65}.install-help ol{padding-left:24px}.install-help li{margin-bottom:10px}
+
+/* v1.4: scrollable settings and quick close */
+#settingsDialog{max-height:min(88dvh,780px);overflow-y:auto;overscroll-behavior:contain;padding-top:0;scrollbar-width:thin}
+#settingsDialog .modal-title{position:sticky;top:0;z-index:3;background:var(--surface);padding:16px 0 12px;margin-bottom:4px;border-bottom:1px solid var(--stroke)}
+#settingsDialog .close{position:relative;min-width:44px;min-height:44px;border-radius:50%;background:var(--page);color:var(--ink);font-size:29px}
+#settingsDialog{background:var(--surface);color:var(--ink)}
+.install-inline-help{margin-top:12px;padding:14px;border:1px solid var(--stroke);border-radius:14px;background:var(--page);line-height:1.65;font-size:14px}
+.install-inline-help ol{padding-left:20px;margin:8px 0}
+.install-inline-help strong{display:block;margin-bottom:5px}
+.convert-type{display:flex;gap:14px;flex-wrap:wrap}.convert-type label{display:flex!important;align-items:center;gap:6px;margin:4px 0!important}
+.convert-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.convert-inputs label{min-width:0}
+.convert-inputs input{min-width:0;padding:9px!important}.convert-leap{display:flex!important;align-items:center;gap:8px}
+.convert-result{margin-top:12px;font-size:14px;font-weight:650;line-height:1.6;overflow-wrap:anywhere}
+:root[data-background^="wallpaper:"] .scenery{background-position:center 44%}

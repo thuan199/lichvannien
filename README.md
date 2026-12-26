@@ -1,21 +1,15 @@
-# Lịch Vạn Niên v1.2
+# Lịch Vạn Niên v1.4
 
-12 hình nền phong cảnh AI, chọn trong Cài đặt → Hình nền. Chế độ sáng/tối, 20 màu, ảnh cá nhân và ghi chú giữ nguyên từ v1.1.
-
-## Cài đặt
-Giải nén toàn bộ file vào `D:\lichvannien` (thư mục gốc chứa `index.html` và thư mục `wallpapers`). Mở bằng Live Server. Nhấn Ctrl+Shift+R nếu trang còn giao diện cũ.
-
-## GitHub Pages
-`git add .` → `git commit -m "Release v1.2"` → `git push origin main`.
-
-## Lưu trữ
-Ghi chú chỉ nằm trên thiết bị của người dùng. Xuất/nhập ghi chú để sao lưu; hình nền cá nhân và cài đặt giao diện không nằm trong bản sao lưu. 12 hình nền có sẵn được đóng gói cùng website, không gọi ảnh từ bên ngoài.
+- Giữ nguyên khóa ghi chú và cài đặt của v1.3.
+- Cài đặt: nút đóng luôn ở trên cùng khi cuộn, chạm ngoài để đóng.
+- iPhone: hướng dẫn cài ngay trong phần Cài đặt, không mở hộp thoại khác. Safari không hỗ trợ cài tự động.
+- Chuyển ngày âm/dương hai chiều, kiểm tra tháng nhuận. Phạm vi 1900–2100.
+- 5 hình nền được thay bằng ảnh dọc độ phân giải cao mới; 7 ảnh còn lại giữ từ v1.3.
+- Xuất ghi chú trước khi cập nhật. Chép toàn bộ nội dung vào D:\lichvannien, chạy Live Server và kiểm tra.
+- Nếu PWA đang dùng bản cũ, đóng mở lại ứng dụng khi có mạng để service worker cập nhật.
 
 
-## Version 1.3
-- Cài lịch lên màn hình chính: Android dùng hộp thoại cài đặt khi trình duyệt hỗ trợ; iOS hiển thị hướng dẫn Safari (iOS không cho phép cài tự động từ JavaScript).
-- Tìm ghi chú theo tên và nội dung, chọn nhanh tháng/năm (giữ từ phiên bản trước).
-- Sự kiện lặp âm/dương (giữ dữ liệu cũ); bổ sung lựa chọn nhắc trước 0/1/3/7 ngày trong danh sách sự kiện, không có push notification.
-- Chia sẻ thông tin ngày (không chia sẻ ghi chú riêng), ghi lại thời gian xuất sao lưu gần nhất.
-- Giữ nguyên khóa dữ liệu `lichvannien-notes-v1`, tệp sao lưu JSON phiên bản 1 và các khóa giao diện.
-- Cần thử nghiệm trên iOS Safari, Android Chrome và GitHub Pages trước khi triển khai rộng rãi.
+## v1.5 - Anh nen
+- 12 anh nen WebP kich thuoc 1024x1536 (5 anh goc do phan giai cao, 7 anh nang kich thuoc tu collage va tang do net).
+- Cap nhat service worker cache v1.5 de iPhone lay anh moi.
+- Luu y: nang kich thuoc anh khong tao them chi tiet goc; 7 anh nang cap van co gioi han chi tiet so voi anh duoc tao rieng.

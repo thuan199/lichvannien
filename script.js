@@ -100,11 +100,38 @@ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||
 function updateInstallStatus(){$('installStatus').textContent=isStandalone()?'Bạn đang sử dụng lịch như một ứng dụng.':'';$('installApp').textContent=isStandalone()?'✓ Đã mở dưới dạng ứng dụng':'＋ Cài lịch lên điện thoại';}
 $('installApp').onclick=async()=>{
  if(isStandalone()){updateInstallStatus();return;}
- if(deferredInstall){const promptEvent=deferredInstall;deferredInstall=null;await promptEvent.prompt();try{await promptEvent.userChoice;}catch(e){}updateInstallStatus();return;}
- const help=$('installHelp');help.replaceChildren();const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),android=/Android/.test(ua);
- const instructions=ios?['Mở trang này bằng Safari trên iPhone.','Nhấn nút Chia sẻ (hình vuông có mũi tên hướng lên).','Chọn “Thêm vào Màn hình chính”, sau đó nhấn “Thêm”.']:android?['Mở trang bằng Chrome.','Nhấn menu ⋮ rồi chọn “Thêm vào màn hình chính” hoặc “Cài đặt ứng dụng”.','Nhấn “Cài đặt” để hoàn tất.']:['Mở website bằng Safari trên iPhone hoặc Chrome trên Android.','Mở menu trình duyệt và chọn thêm vào màn hình chính.'];
- const p=document.createElement('p');p.textContent='Chỉ cần thực hiện một lần:';help.append(p);const ol=document.createElement('ol');instructions.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li);});help.append(ol);$('settingsDialog').close();$('installDialog').showModal();
+ if(deferredInstall){const event=deferredInstall;deferredInstall=null;try{await event.prompt();await event.userChoice;}catch(e){}updateInstallStatus();return;}
+ const help=$('installInlineHelp');const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);const android=/Android/.test(navigator.userAgent);
+ if(!help.hidden){help.hidden=true;return;}
+ help.replaceChildren();const heading=document.createElement('strong');heading.textContent=ios?'Thêm lịch vào iPhone':android?'Thêm lịch vào Android':'Cài lịch lên thiết bị';help.append(heading);
+ const p=document.createElement('p');p.textContent=ios?'Trên iPhone, Apple yêu cầu bạn xác nhận qua menu Chia sẻ của Safari.':android?'Nếu trình duyệt chưa hiện nút cài, bạn có thể thêm thủ công:':'Bạn có thể thêm website vào màn hình chính từ menu trình duyệt.';help.append(p);
+ const ol=document.createElement('ol');(ios?['Mở trang này bằng Safari.','Nhấn Chia sẻ (biểu tượng ô vuông có mũi tên hướng lên).','Chọn Thêm vào Màn hình chính, rồi nhấn Thêm.']:android?['Mở bằng Chrome.','Nhấn menu ⋮ ở góc trên.','Chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.']:['Mở menu trình duyệt.','Chọn Thêm vào màn hình chính nếu có.']).forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.append(li);});help.append(ol);help.hidden=false;help.scrollIntoView({behavior:'smooth',block:'nearest'});
 };
+// Date converter: reverse conversion by checking exact lunar dates in the target lunar year.
+let convertedDate=null;
+const convertRadios=document.querySelectorAll('input[name="convertType"]');
+convertRadios.forEach(r=>r.addEventListener('change',()=>{$('convertLeapWrap').hidden=r.value!=='lunar'||!r.checked;$('convertResult').textContent='';$('convertGo').hidden=true;}));
+$('convertButton').onclick=()=>{
+ const day=Number($('convertDay').value),month=Number($('convertMonth').value),year=Number($('convertYear').value);
+ const mode=document.querySelector('input[name="convertType"]:checked').value;
+ const result=$('convertResult');convertedDate=null;$('convertGo').hidden=true;
+ if(!Number.isInteger(day)||!Number.isInteger(month)||!Number.isInteger(year)||year<1900||year>2100||month<1||month>12||day<1||day>31){result.textContent='Vui lòng nhập ngày, tháng, năm hợp lệ (1900–2100).';return;}
+ if(mode==='solar'){
+  const d=new Date(year,month-1,day);if(d.getFullYear()!==year||d.getMonth()!==month-1||d.getDate()!==day){result.textContent='Ngày dương không hợp lệ.';return;}
+  const l=ld(d);convertedDate=d;result.textContent=`${fmt(d)} dương lịch = ${l.day}/${l.month}${l.leap?' nhuận':''}/${l.year} âm lịch.`;
+ }else{
+  const leap=$('convertLeap').checked;let matches=[];
+  for(let d=new Date(year-1,10,1);d<=new Date(year+1,3,30);d.setDate(d.getDate()+1)){
+   const l=ld(d);if(l.year===year&&l.month===month&&l.day===day&&!!l.leap===leap)matches.push(new Date(d));
+  }
+  if(matches.length!==1){result.textContent='Không tìm thấy ngày âm hợp lệ. Hãy kiểm tra ngày, tháng và lựa chọn tháng nhuận.';return;}
+  convertedDate=matches[0];result.textContent=`${day}/${month}${leap?' nhuận':''}/${year} âm lịch = ${fmt(convertedDate)} dương lịch.`;
+ }
+ $('convertGo').hidden=false;
+};
+$('convertGo').onclick=()=>{if(!convertedDate)return;selected=new Date(convertedDate);viewed=new Date(selected.getFullYear(),selected.getMonth(),1);$('settingsDialog').close();render();$('calendarSection').scrollIntoView({behavior:'smooth'});};
+// Close by tapping outside the settings panel; keep the X visible while scrolling.
+$('settingsDialog').addEventListener('click',e=>{if(e.target===$('settingsDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 const oldRender=render;render=function(){oldRender();renderUpcoming();};renderUpcoming();renderSearch();updateBackupLabel();updateInstallStatus();applyAppearance();refreshBackground();
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
