@@ -12,3 +12,6 @@ Dat `1.jpg`, `2.jpg`, `3.png` ... vao thu muc `wallpapers` (jpg/jpeg/png/webp). 
 Luu y: PWA/Safari co the cache anh cu. Nen giu ten anh khac neu muon thay anh ngay lap tuc, hoac dong/mo lai app sau khi deploy.
 
 Ghi chu cu luu trong trinh duyet khong bi xoa khi cap nhat source. Tuy nhien Safari va ung dung Home Screen tren iPhone co the co vung luu tru rieng; hay Xuat/Nhap ghi chu de chuyen du lieu.
+
+
+Patch v1.5.3.1: Fix loadWallpapers() scope and refresh service worker cache.

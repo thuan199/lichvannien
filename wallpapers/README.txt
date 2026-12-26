@@ -1,0 +1,3 @@
+Dat anh vao day voi ten 1.jpg, 2.png, 3.webp ...
+Chay python tools/generate_wallpapers.py de cap nhat danh sach khi test local.
+GitHub Actions tu dong tao danh sach khi deploy.

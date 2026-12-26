@@ -161,7 +161,6 @@ $('convertGo').onclick=()=>{if(!convertedDate)return;selected=new Date(converted
 // Close by tapping outside the settings panel; keep the X visible while scrolling.
 ['settingsDialog','converterDialog'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$('settingsDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}}));
 const oldRender=render;render=function(){oldRender();renderUpcoming();};renderUpcoming();renderSearch();updateBackupLabel();updateInstallStatus();applyAppearance();refreshBackground();
+loadWallpapers();
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
-
-loadWallpapers();
